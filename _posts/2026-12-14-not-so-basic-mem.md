@@ -37,8 +37,7 @@ Couple of things I was somewhat confused by after reading this.
 
 According to [MS Docs](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-memory_basic_information) the  
 
-| **MEM_PRIVATE**0x20000 | Indicates that the memory pages within the region are private (that is, not shared by other processes). |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+**MEM_PRIVATE**0x20000 | Indicates that the memory pages within the region are private (that is, not shared by other processes).
 
 Means just that : the pages within region are not shared by other processes. So what gives ? This threw me for a loop, but lets clear it up ( to the best of my knowledge )
 
@@ -95,6 +94,8 @@ On the other hand  the kernel at traversal time checks every node linked into a 
     - If `VadType` is a specialized value such as `VadAwe` (`3`), `VadLargePages` (`5`), `VadDevicePhysicalMemory` (`1`), or `VadEnclave` the kernel knows a full `0x88` byte `_MMVAD` was allocated
 
 ```
+Here is a quick peak at the `_MMVAD_SHORT` struct: 
+
 //0x40 bytes (sizeof)
 struct _MMVAD_SHORT
 {
@@ -132,6 +133,8 @@ struct _MMVAD_SHORT
     struct _MI_VAD_EVENT_BLOCK* EventList;                                  //0x38
 }; 
 ```
+
+---
 
 Key difference ( there are of course more - but in the context of what we have been saying ) between those two structure is that the `_MMVAD_SHORT` is missing the `_SUBSECTION` from the full 
 [_MMVAD](https://www.vergiliusproject.com/kernels/x64/windows-10/22h2/_MMVAD)  that is integral part of how the memory is shared under the hood. The `+0x48` on the subsection is simply out of bounds for `_MMVAD_SHORT` so even if we would overlay the full `_MMVAD`  we would only get (`null`)
