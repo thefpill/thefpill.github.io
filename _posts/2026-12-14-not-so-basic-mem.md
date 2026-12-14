@@ -1,11 +1,9 @@
-
 ---
 layout: post
 title: "Not so basic memory"
 date: 2026-12-14 08:30
 tags: [Windows Internals , MemoryForensics, Windows Kernel ]
 ---
-
 We last left of at `HEAP Entries`  and how to acquire them but we are far from leaving the memory space of our running processes. 
 
 We can think of the `HEAP` as the content layer and to better understand the context of what we are actually looking at we need some sort of a map - fortunately `MBI` ( `MEMORY_BASIC_INFORMATION` ) is just that - a structural map - that doesn't rly tell us what is inside but it helps us in understanding boundaries and permissions for continuous ranges of memory. 
